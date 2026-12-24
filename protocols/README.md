@@ -3,8 +3,8 @@
 Canonical manifest: `ala-lv-execution-manifest.v2.json`. Every command
 in `docs/reproduction.md` uses it. Its bytes are frozen and pinned:
 sha256 `ba6a0d08…` (`ba6a0d08018b75f8b59e1475f9757a1be54c1d22f952f30ed2044d89f06ee304`)
-in the paper `results/esd/inputs-manifest.json` anchors, and
-`manifest_sha256` in every dyad receipt. Seed root
+in the input anchors of the archived study records, which are kept in a
+private repository, and `manifest_sha256` in every dyad receipt. Seed root
 `ala-ledger-value-v2`; used by the v5 confirmatory and v4 robustness
 campaigns (`PROTOCOL_VERSION = 2`; no shipped evidence carries
 protocol version 1).

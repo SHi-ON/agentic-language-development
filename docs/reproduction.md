@@ -34,9 +34,10 @@ exactly. The k8.idx215 exception pin
 `f29377f18be0f25c9653078c42c9e405ccdc1150d1088b7e455d23ef013e3737`
 (commit `9e07fcd7d3ea7d74c0c60d9387fd6b88914dbcd4`, tag
 `pin/esd-float-fix-original`) is digest-only: it rebuilds as
-`262bf4bc…` under rustc 1.99.1 (compiler-version dependence, see the
-paper repository `SEEDS.md` section 3 for the full note). The
-confirmatory commit is `fb7618626da1de86ba2653f8ed9140c285e7fe92` (tag
+`262bf4bc…` under rustc 1.99.1 (compiler-version dependence). The full
+note is in the archived study records, which are kept in a private
+repository. The confirmatory commit is
+`fb7618626da1de86ba2653f8ed9140c285e7fe92` (tag
 `pin/esd-confirmatory-original`).
 
 The emergence claim is pinned by
