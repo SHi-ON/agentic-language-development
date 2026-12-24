@@ -64,9 +64,10 @@ dyad deterministically and to score and verify its evidence.
 
 Five optional `run` flags ablate the dyad without touching the legacy
 path (`crates/ald-cli/src/main.rs` parses them into
-`DevelopmentOptions`; `crates/ald-orchestrator/src/lib.rs` validates
-and resolves them against the manifest, gates non-default configs to
-`--cohort development`, and applies them in `run_dyad_inner`):
+`DevelopmentOptions`; `crates/ald-orchestrator/src/dev_options.rs`
+validates and resolves them against the manifest and gates non-default
+configs to `--cohort development`; `run_dyad_inner` in `src/run.rs`
+applies them):
 
 - Training length (`--training-interactions-per-direction N`) changes
   only the episode loop bound: records generate as one deterministic
@@ -107,6 +108,9 @@ draws, arithmetic, serialization, and layout are unchanged.
   and the scalar episode reward. Neither policy table, baseline, nor
   seed stream is shared; the receiver is never given the true type,
   in training or at test.
+- The two directions of a pair learn independently by construction:
+  each direction uses its own tables, its own data and its own random
+  stream.
 - Learning happens only in phase 2. Phases 3–4 and all of
   `ala analyze` read frozen artifacts; scoring re-verifies the locked
   predictor selection and refuses to proceed on mismatch.
