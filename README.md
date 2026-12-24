@@ -5,8 +5,7 @@
 
 Fork of [Ethical-Tech-CoLab/agentic-language-development](https://github.com/Ethical-Tech-CoLab/agentic-language-development):
 this fork's `main` carries the pure-Rust Emergent Signaling Dyad.
-Sibling manuscript repository (private):
-[agentic-language-development-paper](https://github.com/SHi-ON/agentic-language-development-paper).
+The manuscript is kept in a separate private repository.
 
 A pure-Rust workspace that implements exactly one method: the
 **Emergent Signaling Dyad**. Two symmetric agents with no built-in
@@ -201,7 +200,8 @@ per-dyad primaries, control contrasts, and cohort intervals.
   toolchain (1.100.1), workspace, and lockfile.
 - `.env.example` — sample runtime environment (mirrors the
   `ald-config` contract).
-- Naming: protocol/seed/schema/binary names are frozen ALA-LV strings; see the [naming glossary](https://github.com/SHi-ON/agentic-language-development-paper/blob/main/docs/glossary.md) in the paper repo (alias table + ESD-2026 version map).
+- Naming: protocol, seed, schema and binary names keep their older
+  ALA-LV strings because stored data depends on them.
 
 ## Scope
 

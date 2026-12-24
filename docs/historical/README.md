@@ -2,16 +2,20 @@
 
 Nothing under this directory is read by any build, run, test, or
 script in the workspace. These files are retained for provenance and
-are quarantined here (P2-CLEAN-FORK-03) so the top level shows only
-the live Rust tree.
+are quarantined here so the top level shows only the live Rust tree.
 
 Path basis: file paths cited inside these records are relative to the
 repository root at quarantine time. `packages/…`, `SPECIFICATION.md`,
 and other TypeScript-era paths are intentionally stale — no `packages/`
-directory exists in the Rust tree. The one pointer that still resolves
-is `e03-design-simulation.json`'s `registrationFacingReceipt`,
-`reports/research/statistical-validation.tsv`, which remains tracked
-as a locked receipt.
+directory exists in the Rust tree. `e03-design-simulation.json`'s
+`registrationFacingReceipt` points to
+`reports/research/statistical-validation.tsv`. That file was removed in
+commit `aea0f43` and is no longer tracked. Its parent commit still has
+it:
+
+```sh
+git show 97c92ab:reports/research/statistical-validation.tsv
+```
 
 ## Learner contracts (moved from `contracts/`)
 
@@ -29,7 +33,7 @@ contracts. Each file carries its own HISTORICAL banner.
 ## Design and gate artifacts (moved from `docs/`)
 
 - `e03-design-simulation.json` — E03 outcome-blind power simulation;
-  receipt pointer above is the live artifact.
+  see the note above about its receipt pointer.
 - `e03-seed-manifest.json` — prospective seed-allocation record
   (blinded-pilot stage).
 - `experiment-readiness-gates.json` — TypeScript-era G1/G2/G3 software
