@@ -172,10 +172,10 @@ fresh clones export the same variable and land artifacts where the
 campaign records say they are. The executed
 campaign binaries that once lived only in this cache are archived
 outside the checkout (release `4963c506…` bytes plus the `f29377f1…`
-digest record; paper `SEEDS.md` §3 and `results/esd/inputs-manifest.json`
-`binaryProvenanceNote`). The campaign commits are preserved by the fork
-tags `pin/esd-confirmatory-original`, `pin/esd-ablation-original` and
-`pin/esd-float-fix-original`,
+digest record). The digest is recorded in the archived study records,
+which are kept in a private repository. The campaign commits are
+preserved by the fork tags `pin/esd-confirmatory-original`,
+`pin/esd-ablation-original` and `pin/esd-float-fix-original`,
 so retiring the cache loses no executed binary.
 
 Oldest supported version: `rust-version = "1.100"`, set in
