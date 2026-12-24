@@ -1,9 +1,9 @@
 name: cargo
 on:
   push:
-    branches: [main, v3-rust-core]
+    branches: [main]
   pull_request:
-    branches: [main, v3-rust-core]
+    branches: [main]
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
