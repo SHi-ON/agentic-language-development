@@ -95,7 +95,9 @@ fn last_hash(conn: &Connection, stream: &str) -> Result<String, EvidenceError> {
 fn next_seq(conn: &Connection, stream: &str) -> Result<u64, EvidenceError> {
     let mut stmt =
         conn.prepare("SELECT COALESCE(MAX(sequence), -1) + 1 FROM events WHERE stream = ?1")?;
-    Ok(stmt.query_row(params![stream], |r| r.get(0))?)
+    Ok(stmt
+        .query_row(params![stream], |r| r.get::<_, i64>(0))?
+        .cast_unsigned())
 }
 
 /// Append one unsigned event body to a stream; returns the stored event.
