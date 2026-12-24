@@ -10,10 +10,6 @@
 *.sqlite-shm
 *.sqlite-wal
 
-# Regenerable reports. NOTE: reports/research/statistical-validation.tsv is
-# tracked (locked receipt); this rule does not untrack it.
-/reports/
-
 # Local-only scratch.
 .env
 .env.*

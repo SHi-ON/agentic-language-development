@@ -8,9 +8,7 @@ One minimal dyad per study cohort (`cohort-A/primary-0000`,
 Each dyad is engineered so `analyze_dyad` reproduces the locked v2 cohort
 mean as its primary: the uniform ordinary predictor is selected (ordinary
 Brier exactly 0.75) and the native distributions are solved so native
-Brier = 0.75 - mean. Locked means (the original
-`reports/ala-campaign-results/analysis-{A,B}.json` source does not exist
-in this repo):
+Brier = 0.75 - mean. Locked means:
 
 - A: 0.12497749132421103
 - B: 0.12302667184362459

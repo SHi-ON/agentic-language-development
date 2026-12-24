@@ -2,8 +2,7 @@
 
 The dyad run/analyze/verify path runs locally with a Rust toolchain.
 No network, external service, or second language runtime is involved
-in that path; operator tooling under `scripts/` has its own
-requirements (see each script's header).
+in that path.
 
 ## Build and test
 
@@ -18,21 +17,33 @@ cargo build --workspace
 cargo test --workspace
 ```
 
-Release reproduction (checked 2026-11-22, rustc 1.99.1): at commit
-`ab2c2a7`, `cargo build --release -p ald-cli` reproduces the executed
-ablation binary digest
+Release reproduction (checked 2026-11-22, rustc 1.99.1): the campaign
+commits are preserved by tags. Fetch them and build the ablation commit
+with that compiler (these commits carry no toolchain file):
+
+```sh
+git fetch origin tag pin/esd-confirmatory-original tag pin/esd-ablation-original tag pin/esd-float-fix-original
+git checkout ab2c2a7f13731d0d3544225fd376662015093854
+rustup toolchain install 1.99.1
+cargo +1.99.1 build --release -p ald-cli
+```
+
+This reproduces the executed ablation binary digest
 `4963c506c9ce9cb2122f00e0b6b286685f84aa21bc106f1ebff56747731a03b0`
 exactly. The k8.idx215 exception pin
 `f29377f18be0f25c9653078c42c9e405ccdc1150d1088b7e455d23ef013e3737`
-(@`9e07fcd`) is digest-only: it rebuilds as `262bf4bc…` under the
-current toolchain (compiler-version dependence; see the paper
-repository `SEEDS.md` section 3 for the full note).
+(commit `9e07fcd7d3ea7d74c0c60d9387fd6b88914dbcd4`, tag
+`pin/esd-float-fix-original`) is digest-only: it rebuilds as
+`262bf4bc…` under rustc 1.99.1 (compiler-version dependence, see the
+paper repository `SEEDS.md` section 3 for the full note). The
+confirmatory commit is `fb7618626da1de86ba2653f8ed9140c285e7fe92` (tag
+`pin/esd-confirmatory-original`).
 
 The emergence claim is pinned by
 `agent_policies_co_train_unsupervised_like_probe_v4` in
 `crates/ald-learners`: 3,000 alternating training episodes (1,500 per
 direction) from exact-uniform initial policies, asserting Brier
-advantage over uniform above 0.4 and receiver sharpness above 0.8
+advantage over uniform above 0.4 and sender sharpness above 0.8
 (measured 0.5353 and 0.8414 under the test's fixed seed, verified
 2026-11-22 on `main`; regenerate with `cargo test -p ald-learners
 --test agent_policy agent_policies_co_train_unsupervised_like_probe_v4
@@ -119,7 +130,7 @@ cargo run -p ald-cli -- analyze select \
 cargo run -p ald-cli -- analyze score \
   --dyad ./evidence/development/primary-0000 \
   --cohort development --selection ./evidence/selection.json \
-  --bootstrap-seed <seed> --out ./evidence/score.json
+  --bootstrap-seed d2356e93a8173a0a14ac103ea10961601cee0bcc27f546e724cb95cb107d056a --out ./evidence/score.json
 ```
 
 `select` locks the lowest-validation-Brier ordinary predictor per

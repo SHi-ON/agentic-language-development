@@ -23,8 +23,8 @@ static JOURNAL_APPEND_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 /// mismatch — fails BEFORE any write, so a corrupt chain is never extended.
 ///
 /// Note: `kind`/`state` values are NOT restricted here. `run_dyad` writes
-/// `attempted`/`terminal` entries; operator tooling (e.g. the watchdog)
-/// appends `aborted`/`note` states through the same chain.
+/// `attempted`/`terminal` entries; `ala journal` can append
+/// `aborted`/`note` states through the same chain.
 ///
 /// # Errors
 ///
