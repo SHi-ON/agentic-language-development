@@ -157,7 +157,7 @@ are ignored: the contract covers only the keys above.
 
 ## Toolchain
 
-Pinned toolchain: `1.100.1` via `rust-toolchain.toml` (exact patch pin:
+Pinned toolchain: `1.101.0` via `rust-toolchain.toml` (exact patch pin:
 byte-identical evidence bodies per `docs/reproduction.md` require a fixed
 compiler). Build with `cargo build --workspace`, test with
 `cargo test --workspace`. The workspace lints with Clippy pedantic
@@ -178,9 +178,9 @@ preserved by the fork tags `pin/esd-confirmatory-original`,
 `pin/esd-ablation-original` and `pin/esd-float-fix-original`,
 so retiring the cache loses no executed binary.
 
-Oldest supported version: `rust-version = "1.100"`, set in
+Oldest supported version: `rust-version = "1.101.0"`, set in
 `[workspace.package]` and inherited by every crate. Check it with
-`cargo +1.100.0 check --workspace --all-targets`.
+`cargo +1.101.0 check --workspace --all-targets`.
 
 Per-path toolchain requirements:
 

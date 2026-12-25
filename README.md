@@ -18,7 +18,7 @@ and a C compiler.
 
 You need [rustup](https://rustup.rs) and a C compiler (the bundled
 SQLite is built from source). rustup installs the pinned toolchain
-(1.100.1) on first use. These three commands clone the code, train and
+(1.101.0) on first use. These three commands clone the code, train and
 test one development pair, and verify its evidence:
 
 ```sh
@@ -197,7 +197,7 @@ per-dyad primaries, control contrasts, and cohort intervals.
   clippy, MSRV, marker grep.
 - `CONFIGURATION.md` — CLI and environment configuration surface.
 - `rust-toolchain.toml`, `Cargo.toml`, `Cargo.lock` — pinned
-  toolchain (1.100.1), workspace, and lockfile.
+  toolchain (1.101.0), workspace, and lockfile.
 - `.env.example` — sample runtime environment (mirrors the
   `ald-config` contract).
 - Naming: protocol, seed, schema and binary names keep their older
